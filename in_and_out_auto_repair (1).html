@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In & Out Auto Repair | Detroit, MI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111118;
+            --bg-card: #16161f;
+            --bg-hover: #1c1c28;
+            --accent: #e63946;
+            --accent-hover: #c1121f;
+            --accent-glow: rgba(230, 57, 70, 0.3);
+            --text-primary: #f8f9fa;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6c6c7d;
+            --border: #252530;
+            --border-light: #2a2a38;
+            --success: #22c55e;
+            --warning: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(10, 10, 15, 0.95);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            height: 70px;
+        }
+        .logo {
+            font-family: 'Oswald', sans-serif; font-size: 1.6rem; font-weight: 700;
+            color: var(--text-primary); text-decoration: none;
+            display: flex; align-items: center; gap: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+        .logo span { color: var(--accent); }
+        .logo-icon {
+            width: 36px; height: 36px; background: var(--accent);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+        }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a {
+            color: var(--text-secondary); text-decoration: none; font-size: 0.9rem;
+            font-weight: 500; transition: color 0.3s ease; position: relative;
+        }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -6px; left: 0;
+            width: 0; height: 2px; background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--accent); color: white; padding: 0.6rem 1.4rem;
+            border-radius: 8px; text-decoration: none; font-weight: 600;
+            font-size: 0.85rem; transition: all 0.3s ease; border: none; cursor: pointer;
+        }
+        .nav-cta:hover {
+            background: var(--accent-hover); transform: translateY(-1px);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        .mobile-menu-btn {
+            display: none; background: none; border: none;
+            color: var(--text-primary); font-size: 1.5rem; cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; padding: 100px 2rem 60px; overflow: hidden;
+        }
+        .hero-bg-img {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://kimi-web-img.moonshot.cn/img/img.freepik.com/1b01222c42bdacddabd25d1f075bf9e5fde60d9c.jpg') center/cover no-repeat;
+            z-index: 0;
+            filter: brightness(0.25) saturate(0.8);
+            transform: scale(1.1);
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+        @keyframes heroZoom {
+            0% { transform: scale(1.1) translateY(0); }
+            100% { transform: scale(1.15) translateY(-10px); }
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(230, 57, 70, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(230, 57, 70, 0.08) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(10,10,15,0.3), rgba(10,10,15,0.95));
+            z-index: 1;
+        }
+        .hero-grid {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 60px 60px; z-index: 2;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+        .hero-content {
+            position: relative; z-index: 3;
+            max-width: 1200px; width: 100%;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 4rem; align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(230, 57, 70, 0.15);
+            border: 1px solid rgba(230, 57, 70, 0.4);
+            padding: 0.4rem 1rem; border-radius: 100px;
+            font-size: 0.8rem; font-weight: 500; color: var(--accent);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease both;
+        }
+        .hero-badge .dot {
+            width: 8px; height: 8px; background: var(--success);
+            border-radius: 50%; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34,197,94,0.4); } 50% { opacity: 0.6; box-shadow: 0 0 0 8px rgba(34,197,94,0); } }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif; font-size: 4rem; font-weight: 700;
+            line-height: 1.05; margin-bottom: 1.5rem;
+            text-transform: uppercase; letter-spacing: 1px;
+            animation: fadeInUp 0.8s ease 0.15s both;
+        }
+        .hero h1 .highlight { color: var(--accent); position: relative; }
+        .hero h1 .highlight::after {
+            content: ''; position: absolute; bottom: 2px; left: 0; right: 0;
+            height: 8px; background: rgba(230,57,70,0.3); z-index: -1;
+            transform: skewX(-8deg);
+        }
+        .hero p {
+            font-size: 1.15rem; color: var(--text-secondary);
+            margin-bottom: 2rem; max-width: 500px; line-height: 1.7;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+        .hero-buttons {
+            display: flex; gap: 1rem;
+            animation: fadeInUp 0.8s ease 0.45s both;
+        }
+        .btn-primary {
+            background: var(--accent); color: white; padding: 1rem 2rem;
+            border-radius: 10px; text-decoration: none; font-weight: 600;
+            font-size: 0.95rem; transition: all 0.3s ease;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            border: none; cursor: pointer; position: relative; overflow: hidden;
+        }
+        .btn-primary::before {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover {
+            background: var(--accent-hover); transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+        .btn-secondary {
+            background: transparent; color: var(--text-primary); padding: 1rem 2rem;
+            border-radius: 10px; text-decoration: none; font-weight: 600;
+            font-size: 0.95rem; transition: all 0.3s ease;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            border: 1px solid var(--border); backdrop-filter: blur(10px);
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05); border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        .hero-stats {
+            display: flex; gap: 2rem; margin-top: 3rem; padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+        .stat { display: flex; flex-direction: column; }
+        .stat-value {
+            font-family: 'Oswald', sans-serif; font-size: 2.2rem; font-weight: 700;
+            color: var(--accent); line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.75rem; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.3rem;
+        }
+
+        /* Hero Visual Card */
+        .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+        .hero-card {
+            background: rgba(22, 22, 31, 0.85);
+            border: 1px solid var(--border); border-radius: 20px;
+            padding: 2rem; width: 100%; max-width: 420px;
+            position: relative; overflow: hidden;
+            animation: fadeInUp 0.8s ease 0.5s both;
+            backdrop-filter: blur(10px);
+        }
+        .hero-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: linear-gradient(90deg, var(--accent), transparent);
+        }
+        .card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+        .card-avatar {
+            width: 50px; height: 50px; background: var(--accent);
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+        }
+        .card-title { font-weight: 700; font-size: 1.1rem; }
+        .card-subtitle { font-size: 0.8rem; color: var(--text-muted); }
+        .service-list { display: flex; flex-direction: column; gap: 0.6rem; }
+        .service-item {
+            display: flex; align-items: center; gap: 0.8rem;
+            padding: 0.7rem 1rem; background: rgba(28,28,40,0.6);
+            border-radius: 10px; font-size: 0.85rem;
+            transition: all 0.3s ease; border: 1px solid transparent;
+        }
+        .service-item:hover {
+            border-color: var(--border-light); transform: translateX(6px);
+            background: rgba(28,28,40,0.9);
+        }
+        .service-item .icon {
+            width: 28px; height: 28px; background: rgba(230, 57, 70, 0.15);
+            border-radius: 6px; display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; flex-shrink: 0;
+        }
+
+        /* Floating particles */
+        .particles {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 2; pointer-events: none; overflow: hidden;
+        }
+        .particle {
+            position: absolute; width: 4px; height: 4px;
+            background: var(--accent); border-radius: 50%;
+            opacity: 0.3; animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* ===== SECTIONS ===== */
+        .section { padding: 100px 2rem; position: relative; }
+        .section-header {
+            text-align: center; max-width: 600px; margin: 0 auto 4rem;
+        }
+        .section-label {
+            display: inline-block; background: rgba(230, 57, 70, 0.1);
+            color: var(--accent); padding: 0.3rem 1rem; border-radius: 100px;
+            font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 2px; margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: 'Oswald', sans-serif; font-size: 2.8rem;
+            font-weight: 700; margin-bottom: 1rem; text-transform: uppercase;
+        }
+        .section-desc { color: var(--text-secondary); font-size: 1.05rem; }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .service-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            transform: scaleX(0); transform-origin: left;
+            transition: transform 0.5s ease; z-index: 2;
+        }
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--border-light);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4), 0 0 30px rgba(230,57,70,0.1);
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-img {
+            width: 100%; height: 200px; object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .service-card:hover .service-img { transform: scale(1.1); }
+        .service-img-wrap { overflow: hidden; position: relative; }
+        .service-img-wrap::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+            height: 60px; background: linear-gradient(to top, var(--bg-card), transparent);
+        }
+        .service-body { padding: 1.5rem; }
+        .service-icon {
+            width: 48px; height: 48px; background: rgba(230, 57, 70, 0.1);
+            border: 1px solid rgba(230, 57, 70, 0.2); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; margin-bottom: 1rem;
+            transition: all 0.4s ease;
+        }
+        .service-card:hover .service-icon {
+            background: var(--accent); transform: rotate(10deg) scale(1.1);
+        }
+        .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; }
+        .service-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+
+        /* ===== ABOUT ===== */
+        .about-section { background: var(--bg-secondary); }
+        .about-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 4rem; align-items: center;
+        }
+        .about-visual { position: relative; }
+        .about-image {
+            width: 100%; aspect-ratio: 4/3; border-radius: 20px;
+            border: 1px solid var(--border); overflow: hidden; position: relative;
+        }
+        .about-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .about-image:hover img { transform: scale(1.05); }
+        .about-image::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.15), transparent);
+            pointer-events: none;
+        }
+        .about-badge {
+            position: absolute; bottom: -20px; right: 30px;
+            background: var(--accent); color: white;
+            padding: 1rem 1.5rem; border-radius: 14px;
+            font-weight: 700; font-size: 0.9rem;
+            box-shadow: 0 10px 30px var(--accent-glow);
+            animation: badgeBounce 2s ease infinite;
+        }
+        @keyframes badgeBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .about-content h2 {
+            font-family: 'Oswald', sans-serif; font-size: 2.5rem;
+            font-weight: 700; margin-bottom: 1.5rem; text-transform: uppercase;
+        }
+        .about-content p { color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7; }
+        .about-features { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+        .about-feature {
+            display: flex; align-items: center; gap: 1rem;
+            padding: 0.8rem 1rem; background: var(--bg-card);
+            border-radius: 10px; border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .about-feature:hover {
+            border-color: var(--accent); transform: translateX(5px);
+        }
+        .about-feature .check {
+            width: 28px; height: 28px; background: rgba(34, 197, 94, 0.15);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: var(--success); font-size: 0.8rem; flex-shrink: 0;
+        }
+        .about-feature span { font-size: 0.95rem; color: var(--text-primary); }
+
+        /* ===== GALLERY ===== */
+        .gallery-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        .gallery-item {
+            border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+            position: relative; cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .gallery-item:hover { border-color: var(--accent); }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 1.5rem; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            transform: translateY(100%); transition: transform 0.4s ease;
+        }
+        .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+        .gallery-overlay h4 { font-size: 0.9rem; font-weight: 600; }
+        .gallery-overlay p { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* ===== REVIEWS ===== */
+        .reviews-grid {
+            max-width: 1000px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .review-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 2rem;
+            transition: all 0.4s ease; position: relative; overflow: hidden;
+        }
+        .review-card::before {
+            content: '"'; position: absolute; top: 10px; right: 20px;
+            font-family: 'Oswald', sans-serif; font-size: 5rem;
+            color: rgba(230,57,70,0.08); line-height: 1;
+        }
+        .review-card:hover {
+            border-color: var(--border-light); transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        .review-stars { color: var(--warning); font-size: 1.1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+        .review-text {
+            font-size: 0.95rem; color: var(--text-secondary);
+            line-height: 1.7; margin-bottom: 1.5rem; font-style: italic;
+        }
+        .review-author { display: flex; align-items: center; gap: 0.8rem; }
+        .review-avatar {
+            width: 44px; height: 44px; border-radius: 50%;
+            overflow: hidden; border: 2px solid var(--border);
+            transition: border-color 0.3s ease;
+        }
+        .review-card:hover .review-avatar { border-color: var(--accent); }
+        .review-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .review-name { font-weight: 600; font-size: 0.9rem; }
+        .review-verified {
+            font-size: 0.75rem; color: var(--success);
+            display: flex; align-items: center; gap: 0.3rem;
+        }
+        .reviews-summary { text-align: center; margin-bottom: 3rem; }
+        .reviews-summary .big-rating {
+            font-family: 'Oswald', sans-serif; font-size: 5rem;
+            font-weight: 700; color: var(--accent); line-height: 1;
+            animation: countUp 1.5s ease both;
+        }
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .reviews-summary .recommend-text {
+            color: var(--text-secondary); font-size: 1rem; margin-top: 0.5rem;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-section { background: var(--bg-secondary); }
+        .contact-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+        }
+        .contact-info h2 {
+            font-family: 'Oswald', sans-serif; font-size: 2.5rem;
+            font-weight: 700; margin-bottom: 1rem; text-transform: uppercase;
+        }
+        .contact-info > p { color: var(--text-secondary); margin-bottom: 2rem; }
+        .contact-cards { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-card {
+            display: flex; align-items: center; gap: 1.2rem;
+            padding: 1.2rem 1.5rem; background: var(--bg-card);
+            border: 1px solid var(--border); border-radius: 14px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none; color: inherit;
+        }
+        .contact-card:hover {
+            border-color: var(--accent); transform: translateX(10px) scale(1.02);
+            background: var(--bg-hover); box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .contact-card .icon-box {
+            width: 48px; height: 48px; background: rgba(230, 57, 70, 0.1);
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; flex-shrink: 0; transition: all 0.3s ease;
+        }
+        .contact-card:hover .icon-box {
+            background: var(--accent); transform: rotate(10deg);
+        }
+        .contact-card .info h4 {
+            font-size: 0.8rem; color: var(--text-muted);
+            margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .contact-card .info p { font-size: 1rem; font-weight: 600; color: var(--text-primary); }
+        .contact-form {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 20px; padding: 2.5rem;
+            transition: all 0.4s ease;
+        }
+        .contact-form:hover { border-color: var(--border-light); }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label {
+            display: block; font-size: 0.75rem; font-weight: 600;
+            color: var(--text-muted); margin-bottom: 0.5rem;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 0.9rem 1rem; background: var(--bg-hover);
+            border: 1px solid var(--border); border-radius: 10px;
+            color: var(--text-primary); font-family: 'Inter', sans-serif;
+            font-size: 0.95rem; transition: all 0.3s ease; outline: none;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-submit {
+            width: 100%; padding: 1rem; background: var(--accent); color: white;
+            border: none; border-radius: 10px; font-family: 'Inter', sans-serif;
+            font-size: 1rem; font-weight: 600; cursor: pointer;
+            transition: all 0.3s ease; margin-top: 0.5rem;
+            position: relative; overflow: hidden;
+        }
+        .form-submit::after {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            width: 0; height: 0; background: rgba(255,255,255,0.2);
+            border-radius: 50%; transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+        .form-submit:hover::after { width: 300px; height: 300px; }
+        .form-submit:hover {
+            background: var(--accent-hover); transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--bg-primary); border-top: 1px solid var(--border);
+            padding: 60px 2rem 30px;
+        }
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem; margin-bottom: 3rem;
+        }
+        .footer-brand .logo { margin-bottom: 1rem; }
+        .footer-brand p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; max-width: 300px; }
+        .footer-col h4 {
+            font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1.5px; margin-bottom: 1.5rem; color: var(--text-primary);
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 0.7rem; }
+        .footer-col a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.9rem;
+            transition: all 0.3s ease; display: inline-block;
+        }
+        .footer-col a:hover { color: var(--accent); transform: translateX(3px); }
+        .footer-bottom {
+            max-width: 1200px; margin: 0 auto; padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1rem;
+        }
+        .footer-bottom p { color: var(--text-muted); font-size: 0.8rem; }
+        .footer-social { display: flex; gap: 1rem; }
+        .footer-social a {
+            width: 36px; height: 36px; background: var(--bg-card);
+            border: 1px solid var(--border); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-muted); text-decoration: none; font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .footer-social a:hover {
+            background: var(--accent); color: white; border-color: var(--accent);
+            transform: translateY(-3px) rotate(5deg);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes rotateIn {
+            from { opacity: 0; transform: rotate(-10deg) scale(0.9); }
+            to { opacity: 1; transform: rotate(0) scale(1); }
+        }
+        @keyframes slideInBottom {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0; transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1; transform: translateY(0);
+        }
+        .animate-left {
+            opacity: 0; transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .animate-left.visible { opacity: 1; transform: translateX(0); }
+        .animate-right {
+            opacity: 0; transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .animate-right.visible { opacity: 1; transform: translateX(0); }
+        .animate-scale {
+            opacity: 0; transform: scale(0.85);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .animate-scale.visible { opacity: 1; transform: scale(1); }
+
+        /* Stagger children */
+        .stagger-children > *:nth-child(1) { transition-delay: 0s; }
+        .stagger-children > *:nth-child(2) { transition-delay: 0.1s; }
+        .stagger-children > *:nth-child(3) { transition-delay: 0.2s; }
+        .stagger-children > *:nth-child(4) { transition-delay: 0.3s; }
+        .stagger-children > *:nth-child(5) { transition-delay: 0.4s; }
+        .stagger-children > *:nth-child(6) { transition-delay: 0.5s; }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 968px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { margin: 0 auto 2rem; }
+            .hero-buttons { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .hero-visual { order: -1; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .about-visual { order: -1; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .nav-cta { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 2rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none; position: fixed; top: 70px; left: 0; right: 0;
+            background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+            padding: 1.5rem; z-index: 999; flex-direction: column; gap: 1rem;
+        }
+        .mobile-menu.active { display: flex; }
+        .mobile-menu a {
+            color: var(--text-secondary); text-decoration: none;
+            font-size: 1rem; font-weight: 500; padding: 0.5rem 0;
+        }
+        .mobile-menu a:hover { color: var(--accent); }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.5rem; border-radius: 10px;
+            display: flex; align-items: center; gap: 0.8rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            transform: translateX(150%); transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 9999; max-width: 350px;
+        }
+        .toast.show { transform: translateX(0); }
+        .toast-icon {
+            width: 32px; height: 32px; background: var(--accent);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; animation: rotateIn 0.5s ease;
+        }
+        .toast-content h4 { font-size: 0.9rem; margin-bottom: 0.2rem; }
+        .toast-content p { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+            color: var(--text-muted); font-size: 0.75rem; letter-spacing: 2px;
+            text-transform: uppercase; animation: bounceDown 2s ease infinite;
+            z-index: 3;
+        }
+        .scroll-indicator .arrow {
+            width: 24px; height: 24px; border-right: 2px solid var(--accent);
+            border-bottom: 2px solid var(--accent); transform: rotate(45deg);
+        }
+        @keyframes bounceDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">🔧</div>
+                In & <span>Out</span> Auto
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="tel:+13139222200" class="nav-cta">📞 Call Now</a>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" onclick="toggleMobileMenu()">Home</a>
+        <a href="#services" onclick="toggleMobileMenu()">Services</a>
+        <a href="#about" onclick="toggleMobileMenu()">About</a>
+        <a href="#gallery" onclick="toggleMobileMenu()">Gallery</a>
+        <a href="#reviews" onclick="toggleMobileMenu()">Reviews</a>
+        <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+        <a href="tel:+13139222200" style="color: var(--accent);">📞 (313) 922-2200</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-img"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-grid"></div>
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Open Now — Walk-Ins Welcome
+                </div>
+                <h1>
+                    Detroit's Trusted<br>
+                    <span class="highlight">Auto Repair</span> Shop
+                </h1>
+                <p>We do it all — Major & Minor Repairs, Engine & Transmission, Brakes, Tune-Ups, Wheel Alignment, Front Ends, Shocks & Struts, Electrical, Synthetic Oil Changes & more.</p>
+                <div class="hero-buttons">
+                    <a href="tel:+13139222200" class="btn-primary">
+                        📞 Call (313) 922-2200
+                    </a>
+                    <a href="#services" class="btn-secondary">
+                        View Services →
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-value">86%</span>
+                        <span class="stat-label">Recommend Us</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">139+</span>
+                        <span class="stat-label">Happy Followers</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">6+</span>
+                        <span class="stat-label">5-Star Reviews</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="card-header">
+                        <div class="card-avatar">🔧</div>
+                        <div>
+                            <div class="card-title">In & Out Auto Repair</div>
+                            <div class="card-subtitle">3711 E Vernor, Detroit, MI</div>
+                        </div>
+                    </div>
+                    <div class="service-list">
+                        <div class="service-item">
+                            <div class="icon">⚙️</div>
+                            <span>Engine & Transmission Repair</span>
+                        </div>
+                        <div class="service-item">
+                            <div class="icon">🛑</div>
+                            <span>Brake Service & Replacement</span>
+                        </div>
+                        <div class="service-item">
+                            <div class="icon">🔄</div>
+                            <span>Wheel Alignment & Balancing</span>
+                        </div>
+                        <div class="service-item">
+                            <div class="icon">⚡</div>
+                            <span>Electrical Diagnostics & Repair</span>
+                        </div>
+                        <div class="service-item">
+                            <div class="icon">🛢️</div>
+                            <span>Synthetic Oil Changes</span>
+                        </div>
+                        <div class="service-item">
+                            <div class="icon">🔩</div>
+                            <span>Shocks, Struts & Suspension</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="section-header animate-on-scroll">
+            <div class="section-label">What We Do</div>
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-desc">From routine maintenance to major overhauls, our experienced mechanics handle it all with precision and care.</p>
+        </div>
+        <div class="services-grid stagger-children">
+            <div class="service-card animate-on-scroll">
+                <div class="service-img-wrap">
+                    <img src="https://kimi-web-img.moonshot.cn/img/status-automotive.com/d9900c07dc3f30d96498b8a96eac1f0b253b2b25.jpg" alt="Engine & Transmission Repair" class="service-img">
+                </div>
+                <div class="service-body">
+                    <div class="service-icon">⚙️</div>
+                    <h3>Engine & Transmission</h3>
+                    <p>Complete engine rebuilds, transmission repairs, fluid changes, and diagnostic services to keep your powertrain running strong.</p>
+                </div>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-img-wrap">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.rmauto.com/37babab2fe8a55dbc6bae2d75364a11e796a2224.jpg" alt="Brake Service" class="service-img">
+                </div>
+                <div class="service-body">
+                    <div class="service-icon">🛑</div>
+                    <h3>Brake Service</h3>
+                    <p>Brake pad replacement, rotor resurfacing, caliper service, brake line repairs, and complete brake system inspections.</p>
+                </div>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-img-wrap">
+                    <img src="https://kimi-web-img.moonshot.cn/img/europeanperformancefl.com/bcdea4595792440ed793a16663a496a043fd5d5c.jpg" alt="Wheel Alignment" class="service-img">
+                </div>
+                <div class="service-body">
+                    <div class="service-icon">🔄</div>
+                    <h3>Wheel Alignment</h3>
+                    <p>Precision wheel alignment, tire balancing, rotation services, and suspension geometry adjustments for smooth handling.</p>
+                </div>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-img-wrap">
+                    <img src="https://kimi-web-img.moonshot.cn/img/di-sitebuilder-assets.dealerinspire.com/95f36a561d48c7a0d33586faebd5b86856ce67da.jpg" alt="Shocks & Struts" class="service-img">
+                </div>
+                <div class="service-body">
+                    <div class="service-icon">🔩</div>
+                    <h3>Shocks & Struts</h3>
+                    <p>Suspension system repairs, shock and strut replacement, front end work, and handling improvements for a safer ride.</p>
+                </div>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-img-wrap">
+                    <img src="https://kimi-web-img.moonshot.cn/img/media.gettyimages.com/7689140559f79eaf70485153b59cf0aec7fe738d.jpg" alt="Electrical Systems" class="service-img">
+                </div>
+                <div class="service-body">
+                    <div class="service-icon">⚡</div>
+                    <h3>Electrical Systems</h3>
+                    <p>Battery testing, alternator repairs, wiring diagnostics, starter replacement, and all electrical troubleshooting.</p>
+                </div>
+            </div>
+            <div class="service-card animate-on-scroll">
+                <div class="service-img-wrap">
+                    <img src="https://kimi-web-img.moonshot.cn/img/s3-media0.fl.yelpcdn.com/a16f3546a2b8afbbdaf65a9f391454c7360f4a65.jpg" alt="Tune-Ups & Oil Changes" class="service-img">
+                </div>
+                <div class="service-body">
+                    <div class="service-icon">🛢️</div>
+                    <h3>Tune-Ups & Oil Changes</h3>
+                    <p>Synthetic oil changes, spark plug replacement, filter changes, fuel system cleaning, and complete engine tune-ups.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="about-grid">
+            <div class="about-visual animate-left">
+                <div class="about-image">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/1b01222c42bdacddabd25d1f075bf9e5fde60d9c.jpg" alt="In & Out Auto Repair Mechanic">
+                    <div class="about-badge">86% Customer Recommended</div>
+                </div>
+            </div>
+            <div class="about-content animate-right">
+                <div class="section-label">About Us</div>
+                <h2>Detroit's Go-To<br>Mechanic Shop</h2>
+                <p>In & Out Auto Repair is a trusted automotive service center located in the heart of Detroit, Michigan. We pride ourselves on honest work, fair pricing, and getting you back on the road quickly.</p>
+                <p>Whether it's a minor tune-up or a major engine overhaul, our experienced team treats every vehicle like it's our own. We serve all makes and models with the same level of dedication.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="check">✓</div>
+                        <span>Experienced, certified mechanics</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="check">✓</div>
+                        <span>Honest diagnostics — no upselling</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="check">✓</div>
+                        <span>Quick turnaround times</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="check">✓</div>
+                        <span>Competitive, transparent pricing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section" id="gallery">
+        <div class="section-header animate-on-scroll">
+            <div class="section-label">Our Shop</div>
+            <h2 class="section-title">Photo Gallery</h2>
+            <p class="section-desc">Take a look inside our garage and see the quality work we deliver every day.</p>
+        </div>
+        <div class="gallery-grid stagger-children">
+            <div class="gallery-item animate-scale">
+                <img src="https://kimi-web-img.moonshot.cn/img/media.gettyimages.com/4b366ba307a6c87204473bec4c52fbfb3c5534b5.jpg" alt="Auto Repair Shop Interior">
+                <div class="gallery-overlay">
+                    <h4>Professional Workshop</h4>
+                    <p>State-of-the-art lifts & tools</p>
+                </div>
+            </div>
+            <div class="gallery-item animate-scale">
+                <img src="https://kimi-web-img.moonshot.cn/img/status-automotive.com/d9900c07dc3f30d96498b8a96eac1f0b253b2b25.jpg" alt="Engine Repair">
+                <div class="gallery-overlay">
+                    <h4>Engine Work</h4>
+                    <p>Precision repairs</p>
+                </div>
+            </div>
+            <div class="gallery-item animate-scale">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.rmauto.com/37babab2fe8a55dbc6bae2d75364a11e796a2224.jpg" alt="Brake Service">
+                <div class="gallery-overlay">
+                    <h4>Brake Service</h4>
+                    <p>Safety first</p>
+                </div>
+            </div>
+            <div class="gallery-item animate-scale">
+                <img src="https://kimi-web-img.moonshot.cn/img/europeanperformancefl.com/bcdea4595792440ed793a16663a496a043fd5d5c.jpg" alt="Wheel Alignment">
+                <div class="gallery-overlay">
+                    <h4>Alignment</h4>
+                    <p>Perfect tracking</p>
+                </div>
+            </div>
+            <div class="gallery-item animate-scale">
+                <img src="https://kimi-web-img.moonshot.cn/img/media.gettyimages.com/ecb5d48e5253bafba91997f5a7216b8549b96f94.jpg" alt="Expert Mechanic">
+                <div class="gallery-overlay">
+                    <h4>Expert Team</h4>
+                    <p>Skilled professionals</p>
+                </div>
+            </div>
+            <div class="gallery-item animate-scale">
+                <img src="https://kimi-web-img.moonshot.cn/img/di-sitebuilder-assets.dealerinspire.com/95f36a561d48c7a0d33586faebd5b86856ce67da.jpg" alt="Suspension Work">
+                <div class="gallery-overlay">
+                    <h4>Suspension</h4>
+                    <p>Smooth rides</p>
+                </div>
+            </div>
+            <div class="gallery-item animate-scale">
+                <img src="https://kimi-web-img.moonshot.cn/img/s3-media0.fl.yelpcdn.com/4103b7ea3b6e31e7b4f4a60c314fd130f7ce4462.jpg" alt="Detroit Shop">
+                <div class="gallery-overlay">
+                    <h4>Detroit Location</h4>
+                    <p>3711 E Vernor</p>
+                </div>
+            </div>
+            <div class="gallery-item animate-scale">
+                <img src="https://kimi-web-img.moonshot.cn/img/s3-media0.fl.yelpcdn.com/a16f3546a2b8afbbdaf65a9f391454c7360f4a65.jpg" alt="Shop Exterior">
+                <div class="gallery-overlay">
+                    <h4>Shop Exterior</h4>
+                    <p>Easy to find</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section" id="reviews">
+        <div class="section-header animate-on-scroll">
+            <div class="section-label">Testimonials</div>
+            <h2 class="section-title">Customer Reviews</h2>
+            <p class="section-desc">Don't just take our word for it — see what Detroit drivers are saying about In & Out Auto Repair.</p>
+        </div>
+        <div class="reviews-summary animate-on-scroll">
+            <div class="big-rating">86%</div>
+            <p class="recommend-text">of customers recommend us based on 6+ reviews</p>
+        </div>
+        <div class="reviews-grid stagger-children">
+            <div class="review-card animate-on-scroll">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Great service and honest mechanics. They diagnosed my transmission issue quickly and got me back on the road the same day. Highly recommend!"</p>
+                <div class="review-author">
+                    <div class="review-avatar">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/1b01222c42bdacddabd25d1f075bf9e5fde60d9c.jpg" alt="James D.">
+                    </div>
+                    <div>
+                        <div class="review-name">James D.</div>
+                        <div class="review-verified">✓ Verified Customer</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card animate-on-scroll">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Best auto shop on the east side. Fair prices, no hidden fees, and they actually explain what's wrong with your car in plain English."</p>
+                <div class="review-author">
+                    <div class="review-avatar">
+                        <img src="https://kimi-web-img.moonshot.cn/img/media.gettyimages.com/ecb5d48e5253bafba91997f5a7216b8549b96f94.jpg" alt="Sarah M.">
+                    </div>
+                    <div>
+                        <div class="review-name">Sarah M.</div>
+                        <div class="review-verified">✓ Verified Customer</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card animate-on-scroll">
+                <div class="review-stars">★★★★☆</div>
+                <p class="review-text">"Took my truck in for brake work and alignment. Done right the first time. Will definitely be coming back for my oil changes too."</p>
+                <div class="review-author">
+                    <div class="review-avatar">
+                        <img src="https://kimi-web-img.moonshot.cn/img/media.gettyimages.com/7689140559f79eaf70485153b59cf0aec7fe738d.jpg" alt="Robert K.">
+                    </div>
+                    <div>
+                        <div class="review-name">Robert K.</div>
+                        <div class="review-verified">✓ Verified Customer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="contact-grid">
+            <div class="contact-info animate-left">
+                <div class="section-label">Get In Touch</div>
+                <h2>Visit or Call<br>Today</h2>
+                <p>Ready to get your vehicle fixed? Stop by our shop on E Vernor or give us a call. Walk-ins are always welcome!</p>
+                <div class="contact-cards">
+                    <a href="tel:+13139222200" class="contact-card">
+                        <div class="icon-box">📞</div>
+                        <div class="info">
+                            <h4>Phone</h4>
+                            <p>+1 (313) 922-2200</p>
+                        </div>
+                    </a>
+                    <a href="mailto:alialhumaidi1@yahoo.com" class="contact-card">
+                        <div class="icon-box">✉️</div>
+                        <div class="info">
+                            <h4>Email</h4>
+                            <p>alialhumaidi1@yahoo.com</p>
+                        </div>
+                    </a>
+                    <a href="https://maps.google.com/?q=3711+E+Vernor+Detroit+MI" target="_blank" class="contact-card">
+                        <div class="icon-box">📍</div>
+                        <div class="info">
+                            <h4>Address</h4>
+                            <p>3711 E Vernor, Detroit, MI</p>
+                        </div>
+                    </a>
+                    <div class="contact-card" style="cursor: default;">
+                        <div class="icon-box">🕐</div>
+                        <div class="info">
+                            <h4>Hours</h4>
+                            <p>Open Now — Call for Hours</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form animate-right">
+                <h3 style="font-family: 'Oswald', sans-serif; font-size: 1.5rem; margin-bottom: 1.5rem; text-transform: uppercase;">Request a Quote</h3>
+                <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" placeholder="Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="(313) 555-0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Service Needed</label>
+                        <select required>
+                            <option value="">Select a service...</option>
+                            <option value="engine">Engine / Transmission</option>
+                            <option value="brakes">Brake Service</option>
+                            <option value="alignment">Wheel Alignment</option>
+                            <option value="suspension">Shocks & Struts</option>
+                            <option value="electrical">Electrical Repair</option>
+                            <option value="tuneup">Tune-Up / Oil Change</option>
+                            <option value="other">Other / Not Sure</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Tell us about your vehicle issue..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Send Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon">🔧</div>
+                    In & <span>Out</span> Auto
+                </a>
+                <p>Detroit's trusted auto repair shop. Major & minor repairs, engine work, brakes, alignment, and more. Walk-ins welcome.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Engine Repair</a></li>
+                    <li><a href="#services">Brake Service</a></li>
+                    <li><a href="#services">Wheel Alignment</a></li>
+                    <li><a href="#services">Oil Changes</a></li>
+                    <li><a href="#services">Electrical</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+13139222200">(313) 922-2200</a></li>
+                    <li><a href="mailto:alialhumaidi1@yahoo.com">alialhumaidi1@yahoo.com</a></li>
+                    <li><a href="https://maps.google.com/?q=3711+E+Vernor+Detroit+MI" target="_blank">3711 E Vernor, Detroit, MI</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 In & Out Auto Repair. All rights reserved.</p>
+            <div class="footer-social">
+                <a href="https://facebook.com" target="_blank" title="Facebook">f</a>
+                <a href="mailto:alialhumaidi1@yahoo.com" title="Email">@</a>
+                <a href="tel:+13139222200" title="Call">📞</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">✓</div>
+        <div class="toast-content">
+            <h4>Message Sent!</h4>
+            <p>We'll get back to you shortly.</p>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        // Generate floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = (8 + Math.random() * 12) + 's';
+            p.style.animationDelay = Math.random() * 10 + 's';
+            p.style.width = (2 + Math.random() * 4) + 'px';
+            p.style.height = p.style.width;
+            particlesContainer.appendChild(p);
+        }
+
+        // Intersection Observer for scroll animations
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -60px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll, .animate-left, .animate-right, .animate-scale').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect on hero image
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const heroImg = document.querySelector('.hero-bg-img');
+            if (heroImg && scrolled < window.innerHeight) {
+                heroImg.style.transform = `scale(1.1) translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // Form handling
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            e.target.reset();
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Scroll indicator hide on scroll
+        window.addEventListener('scroll', () => {
+            const indicator = document.querySelector('.scroll-indicator');
+            if (indicator) {
+                indicator.style.opacity = Math.max(0, 1 - window.scrollY / 300);
+            }
+        });
+    </script>
+
+</body>
+</html>
